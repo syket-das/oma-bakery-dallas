@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMA Bakery — Authentic Venezuelan Bakery in Farmers Branch, TX</title>
+    <meta name="description" content="OMA Bakery brings the flavors of Venezuela to Farmers Branch, TX. Handcrafted empanadas, tres leches, tequeños, milhojas, and traditional pastries baked fresh daily since 2018.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #2c1e14;
+            --bg-warm: #3d2b1e;
+            --bg-cream: #faf6f0;
+            --bg-latte: #f0e8dc;
+            --accent-gold: #c5a044;
+            --accent-copper: #b87333;
+            --accent-terracotta: #c4703f;
+            --text-dark: #1a1108;
+            --text-body: #4a3828;
+            --text-muted: #8a7668;
+            --text-light: #f5efe6;
+            --border-light: rgba(197,160,68,0.2);
+            --shadow-warm: 0 4px 30px rgba(44,30,20,0.08);
+            --shadow-hover: 0 8px 40px rgba(44,30,20,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-body);
+            background: var(--bg-cream);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ── Top Bar ── */
+        .top-bar {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 10px 0;
+            font-size: 0.82rem;
+            letter-spacing: 0.03em;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .top-bar a { color: var(--accent-gold); text-decoration: none; }
+        .top-bar a:hover { text-decoration: underline; }
+        .top-bar .hours-today { color: var(--accent-gold); font-weight: 500; }
+
+        /* ── Navigation ── */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(250,246,240,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s;
+        }
+        .navbar.scrolled { box-shadow: var(--shadow-warm); }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .nav-logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 32px; align-items: center; list-style: none; }
+        .nav-links a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--accent-gold) !important;
+            color: white !important;
+            padding: 10px 24px !important;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            letter-spacing: 0.03em !important;
+            text-transform: uppercase !important;
+            font-size: 0.82rem !important;
+            transition: all 0.3s !important;
+        }
+        .nav-cta:hover { background: var(--accent-copper) !important; transform: translateY(-1px); }
+        .nav-cta::after { display: none !important; }
+        .mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--bg-dark); margin: 5px 0; transition: 0.3s; }
+
+        /* ── Container ── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Hero ── */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&auto=format') center/cover;
+            opacity: 0.4;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(44,30,20,0.85) 0%, rgba(44,30,20,0.5) 50%, rgba(44,30,20,0.75) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 80px 0;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(197,160,68,0.15);
+            border: 1px solid rgba(197,160,68,0.3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            color: var(--accent-gold);
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 4.8rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.08;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-weight: 400;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+        }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.75);
+            font-style: italic;
+            font-weight: 300;
+            margin-bottom: 36px;
+            line-height: 1.5;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--accent-gold);
+            color: white;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { background: var(--accent-copper); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(197,160,68,0.3); }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 16px 36px;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-outline:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+        /* ── Stats Bar ── */
+        .stats-bar {
+            background: var(--bg-warm);
+            padding: 40px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            line-height: 1;
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+
+        /* ── Sections ── */
+        section { padding: 100px 0; }
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* ── About ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            margin-top: 48px;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            width: 120px;
+            height: 120px;
+            border-left: 3px solid var(--accent-gold);
+            border-top: 3px solid var(--accent-gold);
+            border-radius: 12px 0 0 0;
+            z-index: 2;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+            line-height: 1.8;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-latte);
+            border-radius: 8px;
+        }
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+        .highlight-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .highlight-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ── Menu ── */
+        .menu-section { background: var(--bg-latte); }
+        .menu-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 40px 0 32px;
+            flex-wrap: wrap;
+        }
+        .menu-tab {
+            padding: 12px 28px;
+            border: 1.5px solid var(--border-light);
+            background: white;
+            border-radius: 100px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-body);
+        }
+        .menu-tab:hover, .menu-tab.active {
+            background: var(--accent-gold);
+            color: white;
+            border-color: var(--accent-gold);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .menu-card {
+            background: white;
+            padding: 24px 28px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: var(--shadow-warm);
+            transition: all 0.3s;
+        }
+        .menu-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .menu-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+        .menu-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .menu-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            white-space: nowrap;
+        }
+        .menu-panel { display: none; }
+        .menu-panel.active { display: grid; }
+
+        /* ── Gallery ── */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 48px;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            position: relative;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.06); }
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44,30,20,0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+        .gallery-item .overlay span {
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* ── Reviews ── */
+        .reviews-section { background: var(--bg-dark); color: var(--text-light); }
+        .reviews-section .section-title { color: white; }
+        .reviews-section .section-subtitle { color: rgba(255,255,255,0.5); }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .review-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 32px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .review-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+        .review-stars { color: var(--accent-gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+        .review-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+        }
+        .review-author { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+        .review-source { color: var(--accent-gold); font-weight: 500; }
+
+        /* ── Hours & Location ── */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+        }
+        .hours-table { width: 100%; border-collapse: collapse; }
+        .hours-table tr { border-bottom: 1px solid var(--border-light); }
+        .hours-table td {
+            padding: 14px 0;
+            font-size: 0.95rem;
+        }
+        .hours-table td:first-child { font-weight: 500; color: var(--text-dark); }
+        .hours-table td:last-child { text-align: right; color: var(--text-muted); }
+        .hours-table .today td { color: var(--accent-gold); font-weight: 600; }
+        .hours-table .closed td:last-child { color: #c0392b; }
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            font-size: 0.95rem;
+        }
+        .contact-item .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-latte);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .contact-item a { color: var(--accent-gold); text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            box-shadow: var(--shadow-warm);
+        }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-warm) 100%);
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(197,160,68,0.08) 0%, transparent 70%);
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: white;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .cta-section p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #1a1108;
+            color: rgba(255,255,255,0.5);
+            padding: 60px 0 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 16px;
+        }
+        .footer-brand span { color: var(--accent-gold); }
+        footer h4 {
+            color: white;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 20px;
+        }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 10px; }
+        footer ul a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        footer ul a:hover { color: var(--accent-gold); }
+        .social-links { display: flex; gap: 12px; margin-top: 20px; }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .social-link:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.82rem;
+        }
+
+        /* ── Animations ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 24px;
+                box-shadow: var(--shadow-warm);
+                gap: 16px;
+            }
+            .about-grid, .location-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .hero-content { padding: 60px 0; }
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Top Bar ── -->
+<div class="top-bar">
+    <div class="container">
+        <span>📍 2545 Valley View Ln, Farmers Branch, TX 75234</span>
+        <span>📞 <a href="tel:+14696097143">(469) 609-7143</a> &nbsp;|&nbsp; ✉️ <a href="mailto:laomabakery@gmail.com">laomabakery@gmail.com</a></span>
+        <span class="hours-today" id="todayHours"></span>
+    </div>
+</div>
+
+<!-- ── Navbar ── -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="#" class="nav-logo">OMA <span>Bakery</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#location">Visit</a></li>
+            <li><a href="tel:+14696097143" class="nav-cta">Order Now</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🇻🇪 Authentic Venezuelan Bakery</div>
+            <h1>Sabor y <em>Tradición</em></h1>
+            <p class="hero-sub">Handcrafted empanadas, tres leches, tequeños, and traditional Venezuelan pastries — baked fresh daily in Farmers Branch since 2018.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Explore Our Menu →</a>
+                <a href="tel:+14696097143" class="btn-outline">Call to Order</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Stats ── -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item fade-up">
+                <h3>4.9★</h3>
+                <p>Google Rating</p>
+            </div>
+            <div class="stat-item fade-up" style="transition-delay:0.1s">
+                <h3>121+</h3>
+                <p>Google Reviews</p>
+            </div>
+            <div class="stat-item fade-up" style="transition-delay:0.2s">
+                <h3>5.1K</h3>
+                <p>Instagram Followers</p>
+            </div>
+            <div class="stat-item fade-up" style="transition-delay:0.3s">
+                <h3>2018</h3>
+                <p>Established</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── About ── -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image fade-up">
+                <img src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=800&auto=format" alt="Venezuelan pastries display">
+            </div>
+            <div class="about-text fade-up" style="transition-delay:0.15s">
+                <p class="section-label">Our Story</p>
+                <h2 class="section-title">Born from a Passion for Venezuelan Flavor</h2>
+                <p>OMA Bakery is a charming establishment born from the passion for authentic Venezuelan food and pastries. Founded in the heart of Farmers Branch by a group of Venezuelan entrepreneurs, our bakery and pastry shop not only seeks to offer delicious products, but also to create a space where the rich culture of Venezuela can be experienced and shared.</p>
+                <p>With a unique culinary experience in mind, we invite you to explore our diverse menu, which features traditional breakfasts, exquisite pastries, tequeños, and other typical dishes that will transport you directly to the soul of our South American country.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🥟</div>
+                        <div>
+                            <h4>Traditional Recipes</h4>
+                            <p>Authentic Venezuelan recipes passed through generations</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🌅</div>
+                        <div>
+                            <h4>Fresh Daily</h4>
+                            <p>Every pastry baked fresh from scratch each morning</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🎂</div>
+                        <div>
+                            <h4>Custom Cakes</h4>
+                            <p>Beautiful cakes for every celebration and occasion</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🤝</div>
+                        <div>
+                            <h4>Community Hub</h4>
+                            <p>A space to share Venezuelan culture and flavors</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Menu ── -->
+<section id="menu" class="menu-section">
+    <div class="container">
+        <p class="section-label fade-up">Our Menu</p>
+        <h2 class="section-title fade-up">A Taste of Venezuela</h2>
+        <p class="section-subtitle fade-up">From savory empanadas to sweet tres leches — every bite tells a story</p>
+
+        <div class="menu-tabs fade-up">
+            <button class="menu-tab active" data-tab="desayunos">Desayunos</button>
+            <button class="menu-tab" data-tab="postres">Postres</button>
+            <button class="menu-tab" data-tab="cakes">Cakes & Specials</button>
+        </div>
+
+        <!-- Desayunos -->
+        <div class="menu-grid menu-panel active" id="desayunos">
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Empanadas Fritas</h4>
+                    <p>Fried empanadas — carne molida, carne desmechada, pollo, or queso</p>
+                </div>
+                <span class="menu-price">$2.50</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Pastelitos Fritos de Papa</h4>
+                    <p>Fried potato pastries — con queso, carne molida, jamón y queso, pollo, or pizza</p>
+                </div>
+                <span class="menu-price">$3.64</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Pastel de Hojaldre Horneado</h4>
+                    <p>Baked puff pastry — jamón y queso crema, pollo, queso, jamón y queso</p>
+                </div>
+                <span class="menu-price">$5.10</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Cachito de Jamón</h4>
+                    <p>Classic Venezuelan ham-filled bread roll — a breakfast staple</p>
+                </div>
+                <span class="menu-price">$5.10</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Tequeños (6 pcs)</h4>
+                    <p>Crispy fried cheese sticks — Venezuela's favorite snack</p>
+                </div>
+                <span class="menu-price">$6.90</span>
+            </div>
+        </div>
+
+        <!-- Postres -->
+        <div class="menu-grid menu-panel" id="postres">
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Tres Leches</h4>
+                    <p>Classic three-milk cake — rich, moist, and heavenly sweet</p>
+                </div>
+                <span class="menu-price">$9.00</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Milhojas</h4>
+                    <p>Layered puff pastry with cream — Venezuelan mille-feuille</p>
+                </div>
+                <span class="menu-price">$7.75</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Profiterol</h4>
+                    <p>Chocolate-dipped cream puff with whipped cream and cherry</p>
+                </div>
+                <span class="menu-price">$8.50</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Selva Negra</h4>
+                    <p>Black Forest cake — rich chocolate layers with cherries and cream</p>
+                </div>
+                <span class="menu-price">$8.50</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Beso de Ángel</h4>
+                    <p>Angel's Kiss — a delicate and heavenly Venezuelan dessert</p>
+                </div>
+                <span class="menu-price">$9.50</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Carlota</h4>
+                    <p>Available in chocolate, passion fruit, or limón flavors</p>
+                </div>
+                <span class="menu-price">$7.80</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Vainilla y Dulce de Leche</h4>
+                    <p>Vanilla and caramel milk dessert — a Venezuelan classic</p>
+                </div>
+                <span class="menu-price">$7.75</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Golfeados</h4>
+                    <p>Sweet sticky buns with panela and cheese — traditional Venezuelan treat</p>
+                </div>
+                <span class="menu-price">$5.72</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Tartaleta de Frutas</h4>
+                    <p>Fresh fruit tart with pastry cream in a buttery shell</p>
+                </div>
+                <span class="menu-price">$6.90</span>
+            </div>
+        </div>
+
+        <!-- Cakes -->
+        <div class="menu-grid menu-panel" id="cakes">
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Tres Leches Cake (Full)</h4>
+                    <p>Full-size three-milk cake — perfect for celebrations and parties</p>
+                </div>
+                <span class="menu-price">Call for pricing</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Strawberry Cake</h4>
+                    <p>Whipped cream cake with fresh strawberries and almond garnish</p>
+                </div>
+                <span class="menu-price">Call for pricing</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Chocolate Layer Cake</h4>
+                    <p>Rich multi-layer chocolate cake with chocolate ganache</p>
+                </div>
+                <span class="menu-price">Call for pricing</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Fruit Tart Cake</h4>
+                    <p>Beautiful fresh fruit tart with kiwi, mango, strawberry, and berries</p>
+                </div>
+                <span class="menu-price">Call for pricing</span>
+            </div>
+            <div class="menu-card fade-up">
+                <div>
+                    <h4>Custom Celebration Cakes</h4>
+                    <p>Custom cakes for birthdays, weddings, quinceañeras, and special events</p>
+                </div>
+                <span class="menu-price">Call for quote</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Gallery ── -->
+<section id="gallery">
+    <div class="container">
+        <p class="section-label fade-up">Gallery</p>
+        <h2 class="section-title fade-up">Crafted with Love</h2>
+        <p class="section-subtitle fade-up">Every pastry is a piece of Venezuelan tradition, made fresh daily</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&auto=format" alt="Freshly baked empanadas">
+                <div class="overlay"><span>Empanadas & Pastries</span></div>
+            </div>
+            <div class="gallery-item fade-up" style="transition-delay:0.1s">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format" alt="Tres leches cake">
+                <div class="overlay"><span>Tres Leches</span></div>
+            </div>
+            <div class="gallery-item fade-up" style="transition-delay:0.2s">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=800&auto=format" alt="Bakery display">
+                <div class="overlay"><span>Fresh From Our Oven</span></div>
+            </div>
+            <div class="gallery-item fade-up" style="transition-delay:0.05s">
+                <img src="https://images.unsplash.com/photo-1583338917451-face2751d8d5?w=800&auto=format" alt="Profiteroles with chocolate">
+                <div class="overlay"><span>Profiteroles</span></div>
+            </div>
+            <div class="gallery-item fade-up" style="transition-delay:0.15s">
+                <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?w=800&auto=format" alt="Fruit tart">
+                <div class="overlay"><span>Tartaletas de Frutas</span></div>
+            </div>
+            <div class="gallery-item fade-up" style="transition-delay:0.25s">
+                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=800&auto=format" alt="Bakery interior">
+                <div class="overlay"><span>Our Bakery</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Reviews ── -->
+<section id="reviews" class="reviews-section">
+    <div class="container">
+        <p class="section-label fade-up">What People Say</p>
+        <h2 class="section-title fade-up">Loved by Our Community</h2>
+        <p class="section-subtitle fade-up">121+ five-star reviews and counting</p>
+
+        <div class="reviews-grid">
+            <div class="review-card fade-up">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"The tres leches cake is absolutely incredible — moist, creamy, and perfectly sweet. This bakery is a hidden gem in Farmers Branch. The empanadas are authentic and delicious!"</p>
+                <p class="review-author">— Google Review <span class="review-source">· Google</span></p>
+            </div>
+            <div class="review-card fade-up" style="transition-delay:0.1s">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best Venezuelan bakery in the DFW area! The tequeños are crispy and cheesy, the pastries are fresh, and the service is warm and welcoming. Feels like home."</p>
+                <p class="review-author">— Google Review <span class="review-source">· Google</span></p>
+            </div>
+            <div class="review-card fade-up" style="transition-delay:0.2s">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Ordered a custom cake for my daughter's quinceañera and it was stunning! Beautiful design and even more delicious. OMA Bakery never disappoints."</p>
+                <p class="review-author">— Google Review <span class="review-source">· Google</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Hours & Location ── -->
+<section id="location">
+    <div class="container">
+        <p class="section-label fade-up">Visit Us</p>
+        <h2 class="section-title fade-up">Hours & Location</h2>
+        <p class="section-subtitle fade-up">Come experience the authentic flavors of Venezuela</p>
+
+        <div class="location-grid">
+            <div class="fade-up">
+                <div class="location-info">
+                    <h3>Our Hours</h3>
+                    <table class="hours-table" id="hoursTable">
+                        <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+                        <tr><td>Tuesday</td><td>9:00 AM – 7:00 PM</td></tr>
+                        <tr><td>Wednesday</td><td>9:00 AM – 7:00 PM</td></tr>
+                        <tr><td>Thursday</td><td>9:00 AM – 7:00 PM</td></tr>
+                        <tr><td>Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+                        <tr><td>Saturday</td><td>9:00 AM – 7:00 PM</td></tr>
+                        <tr><td>Sunday</td><td>9:00 AM – 3:00 PM</td></tr>
+                    </table>
+                </div>
+
+                <div style="margin-top: 32px;">
+                    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--text-dark);margin-bottom:20px;">Contact</h3>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <div>2545 Valley View Ln<br>Farmers Branch, TX 75234</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <a href="tel:+14696097143">(469) 609-7143</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">✉️</div>
+                        <a href="mailto:laomabakery@gmail.com">laomabakery@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📸</div>
+                        <a href="https://instagram.com/omabakerydallas" target="_blank">@omabakerydallas</a>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container fade-up" style="transition-delay:0.15s">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3350.8!2d-96.8898!3d32.9191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e9f5b0b0b0b0b%3A0x0!2s2545+Valley+View+Ln%2C+Farmers+Branch%2C+TX+75234!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+    <div class="container" style="position:relative;">
+        <h2 class="fade-up">Discover the Flavor of Venezuela</h2>
+        <p class="fade-up">Live tradition in every bite — visit OMA Bakery today</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;">
+            <a href="tel:+14696097143" class="btn-primary fade-up">Call to Order →</a>
+            <a href="#location" class="btn-outline fade-up" style="transition-delay:0.1s">Get Directions</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">OMA <span>Bakery</span></div>
+                <p style="font-size:0.9rem;line-height:1.7;margin-bottom:12px;">Authentic Venezuelan bakery bringing the flavors of home to Farmers Branch since 2018. Handcrafted pastries, cakes, and traditional breakfasts.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/OmaBakeryDallas/" target="_blank" class="social-link" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com/omabakerydallas" target="_blank" class="social-link" aria-label="Instagram">ig</a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Specialties</h4>
+                <ul>
+                    <li><a href="#menu">Empanadas</a></li>
+                    <li><a href="#menu">Tres Leches</a></li>
+                    <li><a href="#menu">Tequeños</a></li>
+                    <li><a href="#menu">Custom Cakes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+14696097143">(469) 609-7143</a></li>
+                    <li><a href="mailto:laomabakery@gmail.com">laomabakery@gmail.com</a></li>
+                    <li><a href="#">2545 Valley View Ln</a></li>
+                    <li><a href="#">Farmers Branch, TX 75234</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 OMA Bakery. All rights reserved. | Farmers Branch, Texas</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Menu tabs
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.tab).classList.add('active');
+            // Re-observe new panel items
+            document.querySelectorAll(`#${tab.dataset.tab} .fade-up`).forEach(el => {
+                el.classList.remove('visible');
+                observer.observe(el);
+            });
+        });
+    });
+
+    // Today's hours
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    const hours = {
+        'Monday': 'Closed',
+        'Tuesday': '9 AM – 7 PM',
+        'Wednesday': '9 AM – 7 PM',
+        'Thursday': '9 AM – 7 PM',
+        'Friday': '9 AM – 7 PM',
+        'Saturday': '9 AM – 7 PM',
+        'Sunday': '9 AM – 3 PM'
+    };
+    document.getElementById('todayHours').textContent = `Today: ${hours[today]}`;
+
+    // Highlight today in hours table
+    const rows = document.querySelectorAll('#hoursTable tr');
+    rows.forEach(row => {
+        if (row.querySelector('td').textContent === today) {
+            row.classList.add('today');
+        }
+    });
+</script>
+
+</body>
+</html>
